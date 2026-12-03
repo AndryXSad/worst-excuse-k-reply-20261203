@@ -22,6 +22,8 @@ def main() -> None:
     # Guard the gate before writing: one line, 1-280 chars, not blank.
     # A bad line must fail loudly here, never ship as an invalid entry.
     line = ENTRY.strip()
+    # Determinism self-check: the shipped line is exactly the designed entry.
+    assert line == ENTRY, "entry line drifted from the designed entry"
     if not line or "\n" in line or len(line) > 280:
         raise ValueError("entry line fails the gate: must be one line, 1-280 chars")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
